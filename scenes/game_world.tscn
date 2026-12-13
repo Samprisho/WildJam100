@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://ctu0a3dshbvda"]
+
+[ext_resource type="Texture2D" uid="uid://bvf18gnose1op" path="res://assets/game_world.png" id="1_0biqy"]
+[ext_resource type="Script" uid="uid://d2l7xmgfcxabb" path="res://scripts/control/ctrl_ui.gd" id="2_0vfqx"]
+[ext_resource type="FontFile" uid="uid://bp7mx8f3o3xb7" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="2_47u71"]
+[ext_resource type="Theme" uid="uid://xw1ra6smr1lu" path="res://resources/gun_revolver_theme.tres" id="2_ywgp6"]
+[ext_resource type="Texture2D" uid="uid://by2gdqp2bfy1s" path="res://assets/pistol_drum.png" id="5_wbbl4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0biqy"]
+font = ExtResource("2_47u71")
+font_size = 105
+shadow_size = 19
+shadow_color = Color(0.2, 0.09803922, 0.14901961, 1)
+shadow_offset = Vector2(1.902, 0.958)
+
+[node name="game_world" type="Node2D" unique_id=1400072025]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1106309508]
+scale = Vector2(6, 6)
+texture = ExtResource("1_0biqy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2134274453]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1287084876 node_paths=PackedStringArray("main_menu", "level_select", "game")]
+follow_viewport_enabled = true
+script = ExtResource("2_0vfqx")
+state = 2
+main_menu = NodePath("MainMenu")
+level_select = NodePath("LevelSelect")
+game = NodePath("Game")
+
+[node name="MainMenu" type="Control" parent="UI" unique_id=2087425602]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("2_ywgp6")
+
+[node name="Label" type="Label" parent="UI/MainMenu" unique_id=1316971605]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -349.0
+offset_top = 98.0
+offset_right = 349.0
+offset_bottom = 225.0
+grow_horizontal = 2
+text = "REVOLVER GUN"
+label_settings = SubResource("LabelSettings_0biqy")
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="UI/MainMenu" unique_id=868228363]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = 8.0
+offset_right = 11.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+
+[node name="LevelSelect" type="Control" parent="UI" unique_id=1447188267]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -96.0
+offset_top = -54.0
+offset_right = 96.0
+offset_bottom = 54.0
+theme = ExtResource("2_ywgp6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LevelSelect" unique_id=486822165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/LevelSelect/VBoxContainer" unique_id=388946397]
+layout_mode = 2
+alignment = 1
+
+[node name="1" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=943512524]
+layout_mode = 2
+text = "1 "
+
+[node name="2" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=2116351118]
+layout_mode = 2
+disabled = true
+text = "2
+"
+
+[node name="3" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=290111576]
+layout_mode = 2
+disabled = true
+text = "3"
+
+[node name="Label" type="Label" parent="UI/LevelSelect" unique_id=564044993]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -306.0
+offset_top = -146.0
+offset_right = 306.0
+offset_bottom = -19.0
+grow_horizontal = 2
+text = "Select Level"
+label_settings = SubResource("LabelSettings_0biqy")
+horizontal_alignment = 1
+
+[node name="Game" type="Control" parent="UI" unique_id=672461984]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+theme = ExtResource("2_ywgp6")
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/Game" unique_id=1569320551]
+position = Vector2(178, 490)
+scale = Vector2(4.795129, 4.795129)
+texture = ExtResource("5_wbbl4")

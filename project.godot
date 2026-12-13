@@ -11,13 +11,27 @@ config_version=5
 [application]
 
 config/name="WildJam100"
+run/main_scene="uid://ctu0a3dshbvda"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://assets/icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/primitives2d/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "red",
+"res://resources/": "orange",
+"res://scenes/": "green",
+"res://scripts/": "blue"
+}
 
 [gui]
 
@@ -27,11 +41,20 @@ common/auto_focus_strategy=1
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_1="Static Geometry"
+2d_physics/layer_2="Rigid Bodies"
+2d_physics/layer_3="Player"
+2d_physics/layer_4="Set Pieces"
+avoidance/layer_1="Static Geometry"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true

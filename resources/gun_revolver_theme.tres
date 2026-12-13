@@ -1,0 +1,50 @@
+[gd_resource type="Theme" format=3 uid="uid://xw1ra6smr1lu"]
+
+[ext_resource type="FontFile" uid="uid://bp7mx8f3o3xb7" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="1_mifbj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mifbj"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6544726, 0.6544727, 0.6544723, 1)
+expand_margin_left = 2.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vh4go"]
+bg_color = Color(0.216717, 0.216717, 0.216717, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+expand_margin_left = 2.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dky8m"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+expand_margin_left = 2.0
+expand_margin_right = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kne3h"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9434811, 0.7884722, 0, 1)
+expand_margin_left = 2.0
+expand_margin_right = 1.0
+
+[resource]
+Button/colors/font_disabled_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 36
+Button/fonts/font = ExtResource("1_mifbj")
+Button/styles/disabled = SubResource("StyleBoxFlat_mifbj")
+Button/styles/hover = SubResource("StyleBoxFlat_vh4go")
+Button/styles/normal = SubResource("StyleBoxFlat_dky8m")
+Button/styles/pressed = SubResource("StyleBoxFlat_kne3h")
+HBoxContainer/constants/separation = 13
