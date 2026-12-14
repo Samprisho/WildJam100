@@ -11,7 +11,8 @@ extends CanvasLayer
 enum State {
 	MAINMENU = 0,
 	LEVELSELECT,
-	GAME
+	GAME,
+	EXECUTION
 }
 
 @export var state: State:
@@ -23,6 +24,10 @@ enum State {
 
 @onready var all_layers: Array[Node] = get_children()
 
+static var instance : UI
+
+func _init() -> void:
+	instance = self
 
 func _ready() -> void:
 	_set_state(state)

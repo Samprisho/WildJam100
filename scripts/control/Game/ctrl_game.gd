@@ -10,3 +10,7 @@ func _on_button_pressed() -> void:
 		drum.loaded_bullets.append(bullet_list.selected_bullet)
 	
 	drum.fill_drum()
+
+func start_execution():
+	UI.instance.state = UI.State.EXECUTION
+	Duel.instance.start_duel()
