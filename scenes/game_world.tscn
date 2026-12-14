@@ -4,7 +4,13 @@
 [ext_resource type="Script" uid="uid://d2l7xmgfcxabb" path="res://scripts/control/ctrl_ui.gd" id="2_0vfqx"]
 [ext_resource type="FontFile" uid="uid://bp7mx8f3o3xb7" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="2_47u71"]
 [ext_resource type="Theme" uid="uid://xw1ra6smr1lu" path="res://resources/gun_revolver_theme.tres" id="2_ywgp6"]
-[ext_resource type="Texture2D" uid="uid://by2gdqp2bfy1s" path="res://assets/pistol_drum.png" id="5_wbbl4"]
+[ext_resource type="Script" uid="uid://c57lcbeaadryn" path="res://scripts/control/ctrl_main_menu.gd" id="4_uh34q"]
+[ext_resource type="Texture2D" uid="uid://dc558co1i6a87" path="res://assets/pistol_drum_clear.png" id="5_wbbl4"]
+[ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="6_6c6v5"]
+[ext_resource type="Script" uid="uid://droidmjii60qc" path="res://scripts/control/ctrl_drum.gd" id="6_bhwwd"]
+[ext_resource type="Script" uid="uid://wmk03d51xwxp" path="res://scripts/control/ctrl_level_select.gd" id="6_u1jpj"]
+[ext_resource type="Script" uid="uid://bhhpcmhgeg1s" path="res://scripts/control/ctrl_level_button.gd" id="7_uh34q"]
+[ext_resource type="Resource" uid="uid://54o6r0wqk4f2" path="res://resources/level_data/level 1.tres" id="8_ph1f2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0biqy"]
 font = ExtResource("2_47u71")
@@ -12,6 +18,18 @@ font_size = 105
 shadow_size = 19
 shadow_color = Color(0.2, 0.09803922, 0.14901961, 1)
 shadow_offset = Vector2(1.902, 0.958)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhwwd"]
+font_size = 60
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.17, 1.152)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pdbwf"]
+font_size = 33
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.17, 1.152)
 
 [node name="game_world" type="Node2D" unique_id=1400072025]
 
@@ -21,13 +39,10 @@ texture = ExtResource("1_0biqy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2134274453]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1287084876 node_paths=PackedStringArray("main_menu", "level_select", "game")]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1287084876 groups=["UI"]]
 follow_viewport_enabled = true
 script = ExtResource("2_0vfqx")
 state = 2
-main_menu = NodePath("MainMenu")
-level_select = NodePath("LevelSelect")
-game = NodePath("Game")
 
 [node name="MainMenu" type="Control" parent="UI" unique_id=2087425602]
 visible = false
@@ -38,6 +53,7 @@ offset_top = -324.0
 offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_ywgp6")
+script = ExtResource("4_uh34q")
 
 [node name="Label" type="Label" parent="UI/MainMenu" unique_id=1316971605]
 layout_mode = 1
@@ -77,6 +93,7 @@ offset_top = -54.0
 offset_right = 96.0
 offset_bottom = 54.0
 theme = ExtResource("2_ywgp6")
+script = ExtResource("6_u1jpj")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/LevelSelect" unique_id=486822165]
 layout_mode = 1
@@ -99,17 +116,21 @@ alignment = 1
 [node name="1" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=943512524]
 layout_mode = 2
 text = "1 "
+script = ExtResource("7_uh34q")
+level_data = ExtResource("8_ph1f2")
 
 [node name="2" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=2116351118]
 layout_mode = 2
 disabled = true
 text = "2
 "
+script = ExtResource("7_uh34q")
 
 [node name="3" type="Button" parent="UI/LevelSelect/VBoxContainer/HBoxContainer" unique_id=290111576]
 layout_mode = 2
 disabled = true
 text = "3"
+script = ExtResource("7_uh34q")
 
 [node name="Label" type="Label" parent="UI/LevelSelect" unique_id=564044993]
 layout_mode = 1
@@ -134,7 +155,80 @@ offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_ywgp6")
 
-[node name="Sprite2D" type="Sprite2D" parent="UI/Game" unique_id=1569320551]
-position = Vector2(178, 490)
+[node name="Drum" type="Sprite2D" parent="UI/Game" unique_id=1569320551]
+position = Vector2(134, 131.00002)
 scale = Vector2(4.795129, 4.795129)
 texture = ExtResource("5_wbbl4")
+script = ExtResource("6_bhwwd")
+
+[node name="1" type="Node2D" parent="UI/Game/Drum" unique_id=2062505787]
+z_index = -1
+position = Vector2(-4.796534, -20.22886)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="2" type="Node2D" parent="UI/Game/Drum" unique_id=1558586426]
+z_index = -1
+position = Vector2(8.133253, -12.929789)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="3" type="Node2D" parent="UI/Game/Drum" unique_id=2058275784]
+z_index = -1
+position = Vector2(8.758888, 1.6683578)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="4" type="Node2D" parent="UI/Game/Drum" unique_id=1344703663]
+z_index = -1
+position = Vector2(-4.379444, 10.0101595)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="5" type="Node2D" parent="UI/Game/Drum" unique_id=1680391041]
+z_index = -1
+position = Vector2(-17.934864, 1.251271)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="6" type="Node2D" parent="UI/Game/Drum" unique_id=677797456]
+z_index = -1
+position = Vector2(-17.100685, -12.512696)
+script = ExtResource("6_6c6v5")
+metadata/_custom_type_script = "uid://rgym63il5na3"
+
+[node name="Label" type="Label" parent="UI/Game" unique_id=1854505027]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = -303.0
+offset_right = 86.0
+offset_bottom = -230.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Bullet"
+label_settings = SubResource("LabelSettings_bhwwd")
+
+[node name="Label2" type="Label" parent="UI/Game" unique_id=167567950]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -222.0
+offset_right = 120.0
+offset_bottom = -149.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Good against flesh."
+label_settings = SubResource("LabelSettings_pdbwf")
+
+[node name="Enemies" type="Node" parent="UI/Game" unique_id=1176961067]
+
+[connection signal="pressed" from="UI/MainMenu/Start" to="UI/MainMenu" method="_on_start_pressed"]

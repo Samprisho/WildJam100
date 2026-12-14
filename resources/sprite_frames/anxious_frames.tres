@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bu13je2hsip63"]
+
+[ext_resource type="Texture2D" uid="uid://bsyfb1f87bsa5" path="res://assets/Anxious bandit.png" id="1_vkvlp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e23y"]
+atlas = ExtResource("1_vkvlp")
+region = Rect2(0, 0, 90, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4lor"]
+atlas = ExtResource("1_vkvlp")
+region = Rect2(91, 0, 90, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8t3d"]
+atlas = ExtResource("1_vkvlp")
+region = Rect2(182, 0, 90, 180)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e23y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4lor")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8t3d")
+}],
+"loop": 1,
+"name": &"anxious",
+"speed": 5.0
+}]

@@ -14,22 +14,28 @@ enum State {
 	GAME
 }
 
-@export var state: State = State.MAINMENU:
-	set = set_state
+@export var state: State:
+	set = _set_state
 
-@export_group("UI Layers")
-@export var main_menu: Control
-@export var level_select: Control
-@export var game: Control
+@onready var main_menu: Control = $MainMenu
+@onready var level_select: Control = $LevelSelect
+@onready var game: Control = $Game
 
 @onready var all_layers: Array[Node] = get_children()
 
 
 func _ready() -> void:
-	set_state(state)
+	_set_state(state)
 
-func set_state(newState):
+func _set_state(newState):
 	state = newState
+	
+	## set_state gets called somewhere when the controls (except for main menu)
+	# arent loaded yet this avoids the game crashing at the start when
+	# loading anything else 
+	if not is_node_ready():
+		return
+	
 	hide_all()
 	
 	match(state):

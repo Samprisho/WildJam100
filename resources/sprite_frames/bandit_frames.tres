@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cegtubgonn2q5"]
+
+[ext_resource type="Texture2D" uid="uid://dear4vk4gw3th" path="res://assets/Bandit.png" id="1_lwnhq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfmtx"]
+atlas = ExtResource("1_lwnhq")
+region = Rect2(0, 0, 90, 180)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfmtx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

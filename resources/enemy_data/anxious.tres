@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://duol0j3o71t3c"]
+
+[ext_resource type="Script" uid="uid://iya48scicxh2" path="res://scripts/res/res_enemy_data.gd" id="1_kqc4t"]
+[ext_resource type="SpriteFrames" uid="uid://bu13je2hsip63" path="res://resources/sprite_frames/anxious_frames.tres" id="2_kqc4t"]
+
+[resource]
+script = ExtResource("1_kqc4t")
+texture = ExtResource("2_kqc4t")
+metadata/_custom_type_script = "uid://iya48scicxh2"

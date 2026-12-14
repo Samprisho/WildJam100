@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://54o6r0wqk4f2"]
+
+[ext_resource type="Script" uid="uid://iya48scicxh2" path="res://scripts/res/res_enemy_data.gd" id="1_lbbfe"]
+[ext_resource type="Resource" uid="uid://vqhtpkmf65u3" path="res://resources/enemy_data/bandit.tres" id="2_s82ko"]
+[ext_resource type="Script" uid="uid://bb580gpvxhit2" path="res://scripts/res/res_level_data.gd" id="3_dwosd"]
+
+[resource]
+script = ExtResource("3_dwosd")
+enemy_order = Array[ExtResource("1_lbbfe")]([ExtResource("2_s82ko")])
+metadata/_custom_type_script = "uid://bb580gpvxhit2"

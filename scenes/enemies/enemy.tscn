@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bruejcwfmkaxr"]
+
+[ext_resource type="Texture2D" uid="uid://bsyfb1f87bsa5" path="res://assets/Anxious bandit.png" id="1_6xk8f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e3ao"]
+atlas = ExtResource("1_6xk8f")
+region = Rect2(0, 0, 90, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38ino"]
+atlas = ExtResource("1_6xk8f")
+region = Rect2(91, 0, 90, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcftc"]
+atlas = ExtResource("1_6xk8f")
+region = Rect2(182, 0, 90, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lu5c6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8e3ao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38ino")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcftc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="enemy" type="Node2D" unique_id=970333682]
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=2032089139]
+sprite_frames = SubResource("SpriteFrames_lu5c6")

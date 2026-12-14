@@ -48,3 +48,4 @@ Button/styles/hover = SubResource("StyleBoxFlat_vh4go")
 Button/styles/normal = SubResource("StyleBoxFlat_dky8m")
 Button/styles/pressed = SubResource("StyleBoxFlat_kne3h")
 HBoxContainer/constants/separation = 13
+Label/fonts/font = ExtResource("1_mifbj")
