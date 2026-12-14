@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bruejcwfmkaxr"]
 
 [ext_resource type="Texture2D" uid="uid://bsyfb1f87bsa5" path="res://assets/Anxious bandit.png" id="1_6xk8f"]
+[ext_resource type="Script" uid="uid://dbf4a14vldphi" path="res://scripts/gameplay/Enemy.gd" id="1_8e3ao"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8e3ao"]
 atlas = ExtResource("1_6xk8f")
@@ -31,7 +32,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="enemy" type="Node2D" unique_id=970333682]
+[node name="enemy" type="Node2D" unique_id=970333682 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_8e3ao")
+sprite = NodePath("sprite")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=2032089139]
 sprite_frames = SubResource("SpriteFrames_lu5c6")
+frame = 2
+frame_progress = 0.1250746

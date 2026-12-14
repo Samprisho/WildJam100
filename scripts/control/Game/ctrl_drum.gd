@@ -1,10 +1,16 @@
 extends Sprite2D
 
+class_name Drum
+
 ## Set 
 @export var loaded_bullets: Array[BulletData]
 
 @onready var bullets = get_children() as Array[Rectangle2D]
 
+static var instance : Drum
+
+func _init() -> void:
+	instance = self
 
 func _ready() -> void:
 	clear_bullets()

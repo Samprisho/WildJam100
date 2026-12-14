@@ -3,7 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bvf18gnose1op" path="res://assets/game_world.png" id="1_0biqy"]
 [ext_resource type="Script" uid="uid://d2l7xmgfcxabb" path="res://scripts/control/ctrl_ui.gd" id="2_0vfqx"]
 [ext_resource type="FontFile" uid="uid://bp7mx8f3o3xb7" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="2_47u71"]
+[ext_resource type="Script" uid="uid://3i3ovc7tijio" path="res://scripts/gameplay/Duel.gd" id="2_fg3oe"]
+[ext_resource type="Script" uid="uid://ci5u4onaxdjqm" path="res://scripts/gameplay/EnemySpawner.gd" id="2_iokjm"]
 [ext_resource type="Theme" uid="uid://xw1ra6smr1lu" path="res://resources/styles/gun_revolver_theme.tres" id="2_ywgp6"]
+[ext_resource type="PackedScene" uid="uid://bruejcwfmkaxr" path="res://scenes/enemies/enemy.tscn" id="3_fg3oe"]
 [ext_resource type="Script" uid="uid://c57lcbeaadryn" path="res://scripts/control/ctrl_main_menu.gd" id="4_uh34q"]
 [ext_resource type="Texture2D" uid="uid://dc558co1i6a87" path="res://assets/pistol_drum_clear.png" id="5_wbbl4"]
 [ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="6_6c6v5"]
@@ -45,6 +48,33 @@ scale = Vector2(6, 6)
 texture = ExtResource("1_0biqy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2134274453]
+
+[node name="Duel" type="Node2D" parent="." unique_id=1372909944]
+script = ExtResource("2_fg3oe")
+metadata/_custom_type_script = "uid://3i3ovc7tijio"
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1062659035]
+script = ExtResource("2_iokjm")
+enemy_packed_scene = ExtResource("3_fg3oe")
+metadata/_custom_type_script = "uid://ci5u4onaxdjqm"
+
+[node name="Node2D" type="Node2D" parent="EnemySpawner" unique_id=1336797895]
+position = Vector2(95, 204)
+
+[node name="Node2D2" type="Node2D" parent="EnemySpawner" unique_id=377094797]
+position = Vector2(180, 145)
+
+[node name="Node2D3" type="Node2D" parent="EnemySpawner" unique_id=1562156583]
+position = Vector2(282, 188)
+
+[node name="Node2D4" type="Node2D" parent="EnemySpawner" unique_id=1200859884]
+position = Vector2(349, 142)
+
+[node name="Node2D5" type="Node2D" parent="EnemySpawner" unique_id=138455390]
+position = Vector2(402, 194)
+
+[node name="Node2D6" type="Node2D" parent="EnemySpawner" unique_id=600243249]
+position = Vector2(476, 149)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1287084876 groups=["UI"]]
 follow_viewport_enabled = true

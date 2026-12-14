@@ -1,6 +1,6 @@
 # TODO
 
-- Enemy spawning
+- Enemy spawning - done
 
 - Implement the execution phase:
 	- Loaded bullets get fired one by one
