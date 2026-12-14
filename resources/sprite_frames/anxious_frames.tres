@@ -27,6 +27,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_m8t3d")
 }],
 "loop": 1,
-"name": &"anxious",
+"name": &"default",
 "speed": 5.0
 }]

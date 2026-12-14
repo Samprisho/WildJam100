@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://wmk03d51xwxp" path="res://scripts/control/ctrl_level_select.gd" id="6_u1jpj"]
 [ext_resource type="Script" uid="uid://bhhpcmhgeg1s" path="res://scripts/control/ctrl_level_button.gd" id="7_uh34q"]
 [ext_resource type="Resource" uid="uid://54o6r0wqk4f2" path="res://resources/level_data/level 1.tres" id="8_ph1f2"]
+[ext_resource type="Texture2D" uid="uid://dear4vk4gw3th" path="res://assets/Bandit.png" id="8_u1jpj"]
+[ext_resource type="Script" uid="uid://c57miyfnctryg" path="res://scripts/control/ctrl_game.gd" id="9_odt01"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0biqy"]
 font = ExtResource("2_47u71")
@@ -146,7 +148,7 @@ text = "Select Level"
 label_settings = SubResource("LabelSettings_0biqy")
 horizontal_alignment = 1
 
-[node name="Game" type="Control" parent="UI" unique_id=672461984]
+[node name="Game" type="Control" parent="UI" unique_id=672461984 groups=["GameUI"]]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -576.0
@@ -154,6 +156,7 @@ offset_top = -324.0
 offset_right = 576.0
 offset_bottom = 324.0
 theme = ExtResource("2_ywgp6")
+script = ExtResource("9_odt01")
 
 [node name="Drum" type="Sprite2D" parent="UI/Game" unique_id=1569320551]
 position = Vector2(134, 131.00002)
@@ -165,36 +168,42 @@ script = ExtResource("6_bhwwd")
 z_index = -1
 position = Vector2(-4.796534, -20.22886)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="2" type="Node2D" parent="UI/Game/Drum" unique_id=1558586426]
 z_index = -1
 position = Vector2(8.133253, -12.929789)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="3" type="Node2D" parent="UI/Game/Drum" unique_id=2058275784]
 z_index = -1
 position = Vector2(8.758888, 1.6683578)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="4" type="Node2D" parent="UI/Game/Drum" unique_id=1344703663]
 z_index = -1
 position = Vector2(-4.379444, 10.0101595)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="5" type="Node2D" parent="UI/Game/Drum" unique_id=1680391041]
 z_index = -1
 position = Vector2(-17.934864, 1.251271)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="6" type="Node2D" parent="UI/Game/Drum" unique_id=677797456]
 z_index = -1
 position = Vector2(-17.100685, -12.512696)
 script = ExtResource("6_6c6v5")
+color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
 [node name="Label" type="Label" parent="UI/Game" unique_id=1854505027]
@@ -230,5 +239,16 @@ text = "Good against flesh."
 label_settings = SubResource("LabelSettings_pdbwf")
 
 [node name="Enemies" type="Node" parent="UI/Game" unique_id=1176961067]
+
+[node name="GunLoader" type="Control" parent="UI/Game" unique_id=1491878439]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/Game" unique_id=260681905]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(143, 458)
+texture = ExtResource("8_u1jpj")
+flip_h = true
 
 [connection signal="pressed" from="UI/MainMenu/Start" to="UI/MainMenu" method="_on_start_pressed"]
