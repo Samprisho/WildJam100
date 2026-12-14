@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://bq7r2h3bqrykd"]
+
+[ext_resource type="Script" uid="uid://iya48scicxh2" path="res://scripts/res/res_enemy_data.gd" id="1_drfdf"]
+[ext_resource type="Script" uid="uid://txapm3lui3tn" path="res://scripts/res/res_bullet_data.gd" id="2_202m6"]
+[ext_resource type="Resource" uid="uid://duol0j3o71t3c" path="res://resources/enemy_data/anxious.tres" id="2_xgqs3"]
+[ext_resource type="Resource" uid="uid://vqhtpkmf65u3" path="res://resources/enemy_data/bandit.tres" id="4_etv0s"]
+
+[sub_resource type="Gradient" id="Gradient_drfdf"]
+offsets = PackedFloat32Array(0.78125, 1)
+colors = PackedColorArray(0.32941177, 0.1882353, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7t7fx"]
+gradient = SubResource("Gradient_drfdf")
+fill_to = Vector2(1, 1)
+
+[resource]
+script = ExtResource("2_202m6")
+name = &"Normal Bullet"
+icon = SubResource("GradientTexture2D_7t7fx")
+kills = Array[ExtResource("1_drfdf")]([ExtResource("2_xgqs3")])
+spares = Array[ExtResource("1_drfdf")]([ExtResource("4_etv0s")])
+color = Color(0.32941177, 0.1882353, 0, 1)
+metadata/_custom_type_script = "uid://txapm3lui3tn"

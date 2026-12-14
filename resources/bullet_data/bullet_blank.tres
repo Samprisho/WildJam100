@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://cw1g214hb7eed"]
+
+[ext_resource type="Script" uid="uid://iya48scicxh2" path="res://scripts/res/res_enemy_data.gd" id="1_ndqym"]
+[ext_resource type="Script" uid="uid://txapm3lui3tn" path="res://scripts/res/res_bullet_data.gd" id="2_7t7fx"]
+[ext_resource type="Resource" uid="uid://duol0j3o71t3c" path="res://resources/enemy_data/anxious.tres" id="3_7t7fx"]
+
+[sub_resource type="Gradient" id="Gradient_ndqym"]
+offsets = PackedFloat32Array(0.7245763, 0.8114407, 1)
+colors = PackedColorArray(0.3100499, 0.28713945, 0.0388329, 1, 0.20360823, 0.20360823, 0.20360823, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m2lxb"]
+gradient = SubResource("Gradient_ndqym")
+fill_to = Vector2(1, 1)
+
+[resource]
+script = ExtResource("2_7t7fx")
+name = &"Blank"
+description = "For those who look like they're want to run"
+icon = SubResource("GradientTexture2D_m2lxb")
+spares = Array[ExtResource("1_ndqym")]([ExtResource("3_7t7fx")])
+color = Color(0.30980393, 0.28627452, 0.039215688, 1)
+metadata/_custom_type_script = "uid://txapm3lui3tn"

@@ -3,16 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://bvf18gnose1op" path="res://assets/game_world.png" id="1_0biqy"]
 [ext_resource type="Script" uid="uid://d2l7xmgfcxabb" path="res://scripts/control/ctrl_ui.gd" id="2_0vfqx"]
 [ext_resource type="FontFile" uid="uid://bp7mx8f3o3xb7" path="res://assets/PixelifySans-VariableFont_wght.ttf" id="2_47u71"]
-[ext_resource type="Theme" uid="uid://xw1ra6smr1lu" path="res://resources/gun_revolver_theme.tres" id="2_ywgp6"]
+[ext_resource type="Theme" uid="uid://xw1ra6smr1lu" path="res://resources/styles/gun_revolver_theme.tres" id="2_ywgp6"]
 [ext_resource type="Script" uid="uid://c57lcbeaadryn" path="res://scripts/control/ctrl_main_menu.gd" id="4_uh34q"]
 [ext_resource type="Texture2D" uid="uid://dc558co1i6a87" path="res://assets/pistol_drum_clear.png" id="5_wbbl4"]
 [ext_resource type="Script" uid="uid://rgym63il5na3" path="res://addons/primitives2d/rectangle2d.gd" id="6_6c6v5"]
-[ext_resource type="Script" uid="uid://droidmjii60qc" path="res://scripts/control/ctrl_drum.gd" id="6_bhwwd"]
-[ext_resource type="Script" uid="uid://wmk03d51xwxp" path="res://scripts/control/ctrl_level_select.gd" id="6_u1jpj"]
-[ext_resource type="Script" uid="uid://bhhpcmhgeg1s" path="res://scripts/control/ctrl_level_button.gd" id="7_uh34q"]
+[ext_resource type="Script" uid="uid://droidmjii60qc" path="res://scripts/control/Game/ctrl_drum.gd" id="6_bhwwd"]
+[ext_resource type="Script" uid="uid://wmk03d51xwxp" path="res://scripts/control/LevelSelect/ctrl_level_select.gd" id="6_u1jpj"]
+[ext_resource type="Script" uid="uid://bhhpcmhgeg1s" path="res://scripts/control/LevelSelect/ctrl_level_button.gd" id="7_uh34q"]
 [ext_resource type="Resource" uid="uid://54o6r0wqk4f2" path="res://resources/level_data/level 1.tres" id="8_ph1f2"]
 [ext_resource type="Texture2D" uid="uid://dear4vk4gw3th" path="res://assets/Bandit.png" id="8_u1jpj"]
-[ext_resource type="Script" uid="uid://c57miyfnctryg" path="res://scripts/control/ctrl_game.gd" id="9_odt01"]
+[ext_resource type="Script" uid="uid://c57miyfnctryg" path="res://scripts/control/Game/ctrl_game.gd" id="9_odt01"]
+[ext_resource type="Script" uid="uid://dh4o5w5urr33c" path="res://scripts/control/Game/ctrl_bullets_list.gd" id="13_dlaip"]
+[ext_resource type="Script" uid="uid://txapm3lui3tn" path="res://scripts/res/res_bullet_data.gd" id="14_oyepb"]
+[ext_resource type="Resource" uid="uid://cw1g214hb7eed" path="res://resources/bullet_data/bullet_blank.tres" id="15_xxaiy"]
+[ext_resource type="Resource" uid="uid://bq7r2h3bqrykd" path="res://resources/bullet_data/bullet_normal.tres" id="16_mf52o"]
+[ext_resource type="Resource" uid="uid://bl7b6gci3fjq8" path="res://resources/bullet_data/bullet_piercer.tres" id="17_xxaiy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0biqy"]
 font = ExtResource("2_47u71")
@@ -44,10 +49,8 @@ texture = ExtResource("1_0biqy")
 [node name="UI" type="CanvasLayer" parent="." unique_id=1287084876 groups=["UI"]]
 follow_viewport_enabled = true
 script = ExtResource("2_0vfqx")
-state = 2
 
 [node name="MainMenu" type="Control" parent="UI" unique_id=2087425602]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -576.0
@@ -149,6 +152,7 @@ label_settings = SubResource("LabelSettings_0biqy")
 horizontal_alignment = 1
 
 [node name="Game" type="Control" parent="UI" unique_id=672461984 groups=["GameUI"]]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -576.0
@@ -158,8 +162,14 @@ offset_bottom = 324.0
 theme = ExtResource("2_ywgp6")
 script = ExtResource("9_odt01")
 
-[node name="Drum" type="Sprite2D" parent="UI/Game" unique_id=1569320551]
-position = Vector2(134, 131.00002)
+[node name="Player" type="Sprite2D" parent="UI/Game" unique_id=260681905]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(143, 458)
+texture = ExtResource("8_u1jpj")
+flip_h = true
+
+[node name="Drum" type="Sprite2D" parent="UI/Game" unique_id=1569320551 groups=["Drum"]]
+position = Vector2(141, 150.00002)
 scale = Vector2(4.795129, 4.795129)
 texture = ExtResource("5_wbbl4")
 script = ExtResource("6_bhwwd")
@@ -206,49 +216,65 @@ script = ExtResource("6_6c6v5")
 color = Color(1, 1, 1, 0)
 metadata/_custom_type_script = "uid://rgym63il5na3"
 
-[node name="Label" type="Label" parent="UI/Game" unique_id=1854505027]
+[node name="Enemies" type="Node2D" parent="UI/Game" unique_id=2128447872]
+position = Vector2(576, 324)
+
+[node name="GunLoader" type="Control" parent="UI/Game" unique_id=1491878439]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/Game/GunLoader" unique_id=1183644728]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 323.0
+offset_right = 542.0
+offset_bottom = 541.0
+
+[node name="BulletList" type="VBoxContainer" parent="UI/Game/GunLoader/PanelContainer" unique_id=359738393 groups=["BulletList"]]
+layout_mode = 2
+script = ExtResource("13_dlaip")
+bullets = Array[ExtResource("14_oyepb")]([ExtResource("15_xxaiy"), ExtResource("16_mf52o"), ExtResource("17_xxaiy")])
+
+[node name="Bullet" type="Label" parent="UI/Game/GunLoader" unique_id=1854505027 groups=["BulletName"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -86.0
-offset_top = -303.0
-offset_right = 86.0
-offset_bottom = -230.0
+offset_left = -284.0
+offset_top = -280.0
+offset_right = 410.0
+offset_bottom = -207.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Bullet"
 label_settings = SubResource("LabelSettings_bhwwd")
 
-[node name="Label2" type="Label" parent="UI/Game" unique_id=167567950]
+[node name="Description" type="Label" parent="UI/Game/GunLoader" unique_id=167567950 groups=["BulletDescription"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -113.0
-offset_top = -222.0
-offset_right = 120.0
-offset_bottom = -149.0
+offset_left = -278.0
+offset_top = -211.0
+offset_right = 421.0
+offset_bottom = -138.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Good against flesh."
 label_settings = SubResource("LabelSettings_pdbwf")
 
-[node name="Enemies" type="Node" parent="UI/Game" unique_id=1176961067]
-
-[node name="GunLoader" type="Control" parent="UI/Game" unique_id=1491878439]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Sprite2D" type="Sprite2D" parent="UI/Game" unique_id=260681905]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(143, 458)
-texture = ExtResource("8_u1jpj")
-flip_h = true
+[node name="Load Bullet" type="Button" parent="UI/Game/GunLoader" unique_id=1042078841]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 253.0
+offset_right = 438.0
+offset_bottom = 304.0
+text = "Load Bullet"
 
 [connection signal="pressed" from="UI/MainMenu/Start" to="UI/MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="UI/Game/GunLoader/Load Bullet" to="UI/Game" method="_on_button_pressed"]

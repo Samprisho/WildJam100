@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BulletData" format=3 uid="uid://bl7b6gci3fjq8"]
+
+[ext_resource type="Script" uid="uid://iya48scicxh2" path="res://scripts/res/res_enemy_data.gd" id="1_l0p01"]
+[ext_resource type="Script" uid="uid://txapm3lui3tn" path="res://scripts/res/res_bullet_data.gd" id="2_q185q"]
+
+[sub_resource type="Gradient" id="Gradient_l0p01"]
+offsets = PackedFloat32Array(0.78125, 1)
+colors = PackedColorArray(0.44217262, 0, 0.09858712, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7t7fx"]
+gradient = SubResource("Gradient_l0p01")
+fill_to = Vector2(1, 1)
+
+[resource]
+script = ExtResource("2_q185q")
+name = &"Piercer"
+description = "Pierces the armor"
+icon = SubResource("GradientTexture2D_7t7fx")
+color = Color(0.44313726, 0, 0.09803922, 1)
+metadata/_custom_type_script = "uid://txapm3lui3tn"

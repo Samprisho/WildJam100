@@ -22,7 +22,6 @@ GameState="*uid://dtecnqtkrqo2m"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 
@@ -32,15 +31,11 @@ enabled=PackedStringArray("res://addons/primitives2d/plugin.cfg")
 
 folder_colors={
 "res://assets/": "red",
+"res://docs/": "purple",
 "res://resources/": "orange",
-"res://scenes/": "green",
+"res://scenes/": "pink",
 "res://scripts/": "blue"
 }
-
-[global_group]
-
-UI=""
-GameUI=""
 
 [gui]
 
